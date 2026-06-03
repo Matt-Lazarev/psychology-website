@@ -16,15 +16,24 @@
 
             <a class="logo" href="#top" aria-label="Виктория Лебедева, наверх страницы">[ VICTORIA LEBEDEVA ]</a>
 
-            <ul class="nav-links">
-                <li><a href="#about">Обо мне</a></li>
-                <li><a href="#for-whom">Для кого</a></li>
-                <li><a href="#services">Услуги</a></li>
-                <li><a href="#reviews">Отзывы</a></li>
-                <li><a href="#contacts">Контакты</a></li>
-            </ul>
+            <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
+                <span class="menu-toggle-line"></span>
+                <span class="menu-toggle-line"></span>
+                <span class="menu-toggle-line"></span>
+                <span class="visually-hidden">Открыть меню</span>
+            </button>
 
-            <a class="header-btn" href="#contacts">Записаться</a>
+            <div class="nav-menu" id="primary-menu">
+                <ul class="nav-links">
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#for-whom">Для кого</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+
+                <a class="header-btn" href="#contacts">Записаться</a>
+            </div>
 
         </nav>
     </div>
@@ -264,5 +273,37 @@
     </div>
 </footer>
 
+<script>
+    const siteHeader = document.querySelector('.site-header');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.querySelector('#primary-menu');
+    const navMenuLinks = navMenu.querySelectorAll('a');
+
+    function setMenuState(isOpen){
+        siteHeader.classList.toggle('menu-open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    menuToggle.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        setMenuState(!isOpen);
+    });
+
+    navMenuLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if(event.key === 'Escape'){
+            setMenuState(false);
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if(!siteHeader.contains(event.target)){
+            setMenuState(false);
+        }
+    });
+</script>
 </body>
 </html>

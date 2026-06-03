@@ -16,11 +16,10 @@
 
             <a class="logo" href="#top" aria-label="Виктория Лебедева, наверх страницы">[ VICTORIA LEBEDEVA ]</a>
 
-            <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
+            <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-menu" aria-expanded="false">
                 <span class="menu-toggle-line"></span>
                 <span class="menu-toggle-line"></span>
                 <span class="menu-toggle-line"></span>
-                <span class="visually-hidden">Открыть меню</span>
             </button>
 
             <div class="nav-menu" id="primary-menu">
@@ -282,6 +281,7 @@
     function setMenuState(isOpen){
         siteHeader.classList.toggle('menu-open', isOpen);
         menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
     }
 
     menuToggle.addEventListener('click', () => {
